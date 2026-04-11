@@ -34,7 +34,7 @@ export class CreateVehicleDto {
   @IsNotEmpty()
   marca!: string;
 
-  @IsInt()
+  @IsInt({ message: 'ano deve ser um número inteiro' })
   @Min(1886, { message: 'ano inválido' })
   @Max(new Date().getFullYear() + 1, { message: 'ano inválido' })
   ano!: number;

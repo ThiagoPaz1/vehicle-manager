@@ -20,9 +20,8 @@ export class VehiclesRepository {
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === 'P2002'
       ) {
-        const fields = (error.meta?.target as string[]) ?? [];
         throw new ConflictException(
-          `Já existe um veículo com o(s) campo(s) duplicado(s): ${fields.join(', ')}`,
+          'Já existe um veículo com o(s) campo(s) duplicado(s)',
         );
       }
       throw error;
@@ -48,9 +47,8 @@ export class VehiclesRepository {
           throw new NotFoundException(`Veículo com id ${id} não encontrado`);
         }
         if (error.code === 'P2002') {
-          const fields = (error.meta?.target as string[]) ?? [];
           throw new ConflictException(
-            `Já existe um veículo com o(s) campo(s) duplicado(s): ${fields.join(', ')}`,
+            'Já existe um veículo com o(s) campo(s) duplicado(s)',
           );
         }
       }
