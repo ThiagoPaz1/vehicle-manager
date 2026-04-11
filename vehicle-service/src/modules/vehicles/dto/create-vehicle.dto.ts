@@ -15,27 +15,27 @@ export class CreateVehicleDto {
   @Matches(/^[A-Z]{3}-?\d{4}$|^[A-Z]{3}\d[A-Z]\d{2}$/, {
     message: 'placa deve estar no formato AAA-0000 ou AAA0A00 (Mercosul)',
   })
-  placa: string;
+  placa!: string;
 
   @IsString()
   @IsNotEmpty()
   @Length(17, 17, { message: 'chassi deve ter exatamente 17 caracteres' })
-  chassi: string;
+  chassi!: string;
 
   @IsNumberString({}, { message: 'renavam deve conter apenas números' })
   @Length(9, 11, { message: 'renavam deve ter entre 9 e 11 dígitos' })
-  renavam: string;
+  renavam!: string;
 
   @IsString()
   @IsNotEmpty()
-  modelo: string;
+  modelo!: string;
 
   @IsString()
   @IsNotEmpty()
-  marca: string;
+  marca!: string;
 
   @IsInt()
   @Min(1886, { message: 'ano inválido' })
   @Max(new Date().getFullYear() + 1, { message: 'ano inválido' })
-  ano: number;
+  ano!: number;
 }
