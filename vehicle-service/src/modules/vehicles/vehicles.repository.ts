@@ -3,11 +3,10 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { PrismaClientKnownRequestError } from '@prisma/client/runtime/library';
 import { PrismaService } from '../../prisma/prisma.service';
 import { CreateVehicleDto } from './dto/create-vehicle.dto';
 import { UpdateVehicleDto } from './dto/update-vehicle.dto';
-import { Vehicle } from '../../../generated/prisma/client';
+import { Prisma, Vehicle } from '../../../generated/prisma/client';
 
 @Injectable()
 export class VehiclesRepository {
@@ -18,7 +17,7 @@ export class VehiclesRepository {
       return await this.prisma.vehicle.create({ data });
     } catch (error) {
       if (
-        error instanceof PrismaClientKnownRequestError &&
+        error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === 'P2002'
       ) {
         const fields = (error.meta?.target as string[]) ?? [];
@@ -44,7 +43,7 @@ export class VehiclesRepository {
     try {
       return await this.prisma.vehicle.update({ where: { id }, data });
     } catch (error) {
-      if (error instanceof PrismaClientKnownRequestError) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError) {
         if (error.code === 'P2025') {
           throw new NotFoundException(`Veículo com id ${id} não encontrado`);
         }
@@ -64,7 +63,7 @@ export class VehiclesRepository {
       return await this.prisma.vehicle.delete({ where: { id } });
     } catch (error) {
       if (
-        error instanceof PrismaClientKnownRequestError &&
+        error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === 'P2025'
       ) {
         throw new NotFoundException(`Veículo com id ${id} não encontrado`);
