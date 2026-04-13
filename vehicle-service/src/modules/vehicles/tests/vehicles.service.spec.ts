@@ -1,15 +1,15 @@
 import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { Logger } from 'nestjs-pino';
-import { Vehicle } from '../../../generated/prisma/client';
-import { CreateVehicleDto } from './dto/create-vehicle.dto';
-import { UpdateVehicleDto } from './dto/update-vehicle.dto';
+import { Vehicle } from '../../../../generated/prisma/client';
+import { CreateVehicleDto } from '../dto/create-vehicle.dto';
+import { UpdateVehicleDto } from '../dto/update-vehicle.dto';
 import {
   VehicleEvent,
   VehicleMessagingService,
-} from './messaging/vehicle.messaging.service';
-import { VehiclesRepository } from './vehicles.repository';
-import { VehiclesService } from './vehicles.service';
+} from '../messaging/vehicle.messaging.service';
+import { VehiclesRepository } from '../vehicles.repository';
+import { VehiclesService } from '../vehicles.service';
 
 const mockVehicle: Vehicle = {
   id: 'uuid-123',

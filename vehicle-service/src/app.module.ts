@@ -8,7 +8,7 @@ import { VehiclesModule } from './modules/vehicles/vehicles.module';
     LoggerModule.forRoot({
       pinoHttp: {
         transport: { target: 'pino-pretty', options: { singleLine: true } },
-        level: process.env.LOG_LEVEL ?? 'info',
+        level: 'info',
         redact: ['req.headers.authorization'],
       },
     }),
