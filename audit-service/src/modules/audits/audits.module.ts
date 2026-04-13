@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuditsConsumer } from './audits.consumer';
+import { AuditsController } from './audits.controller';
 import { AuditsRepository } from './audits.repository';
 import { AuditsService } from './audits.service';
 import {
@@ -14,7 +15,7 @@ import {
       { name: VehicleAudit.name, schema: VehicleAuditSchema },
     ]),
   ],
-  controllers: [AuditsConsumer],
+  controllers: [AuditsController, AuditsConsumer],
   providers: [AuditsService, AuditsRepository],
   exports: [AuditsService],
 })
