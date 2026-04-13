@@ -24,20 +24,27 @@ export class AuditsRepository {
   ) {}
 
   async create(dto: CreateAuditDto): Promise<VehicleAudit> {
-    this.logger.log(
+    this.logger.debug(
       { vehicleId: dto.vehicleId, event: dto.event },
-      'AuditsRepository.create',
+      'DB: inserting audit event',
     );
     const created = new this.auditModel(dto);
-    return created.save();
+    const saved = await created.save();
+    this.logger.debug({ vehicleId: dto.vehicleId }, 'DB: audit event inserted');
+    return saved;
   }
 
   async findByVehicleId(vehicleId: string): Promise<VehicleAudit[]> {
-    this.logger.log({ vehicleId }, 'AuditsRepository.findByVehicleId');
-    return this.auditModel
+    this.logger.debug({ vehicleId }, 'DB: querying audit events by vehicleId');
+    const docs = await this.auditModel
       .find({ vehicleId })
       .sort({ createdAt: -1 })
       .lean()
       .exec();
+    this.logger.debug(
+      { vehicleId, count: docs.length },
+      'DB: query returned audit events',
+    );
+    return docs;
   }
 }

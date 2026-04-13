@@ -13,13 +13,22 @@ export class AuditsService {
   async record(dto: CreateAuditDto): Promise<void> {
     this.logger.log(
       { vehicleId: dto.vehicleId, event: dto.event },
-      'AuditsService.record — persisting event',
+      'Recording vehicle event',
     );
     await this.auditsRepository.create(dto);
+    this.logger.log(
+      { vehicleId: dto.vehicleId, event: dto.event },
+      'Vehicle event recorded successfully',
+    );
   }
 
   async findByVehicleId(vehicleId: string): Promise<VehicleAudit[]> {
-    this.logger.log({ vehicleId }, 'AuditsService.findByVehicleId');
-    return this.auditsRepository.findByVehicleId(vehicleId);
+    this.logger.log({ vehicleId }, 'Fetching audit history by vehicleId');
+    const docs = await this.auditsRepository.findByVehicleId(vehicleId);
+    this.logger.log(
+      { vehicleId, total: docs.length },
+      'Audit history fetched successfully',
+    );
+    return docs;
   }
 }

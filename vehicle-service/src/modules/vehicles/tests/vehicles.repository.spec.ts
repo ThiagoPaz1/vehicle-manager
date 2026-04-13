@@ -1,11 +1,11 @@
 import { ConflictException, NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { Logger } from 'nestjs-pino';
-import { Prisma, Vehicle } from '../../../generated/prisma/client';
-import { PrismaService } from '../../prisma/prisma.service';
-import { CreateVehicleDto } from './dto/create-vehicle.dto';
-import { UpdateVehicleDto } from './dto/update-vehicle.dto';
-import { VehiclesRepository } from './vehicles.repository';
+import { Prisma, Vehicle } from '../../../../generated/prisma/client';
+import { PrismaService } from '../../../prisma/prisma.service';
+import { CreateVehicleDto } from '../dto/create-vehicle.dto';
+import { UpdateVehicleDto } from '../dto/update-vehicle.dto';
+import { VehiclesRepository } from '../vehicles.repository';
 
 const mockVehicle: Vehicle = {
   id: 'uuid-123',

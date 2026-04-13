@@ -28,8 +28,8 @@ export class VehiclesController {
     status: 409,
     description: 'Placa, chassi ou RENAVAM já cadastrado',
   })
-  create(@Body() dto: CreateVehicleDto) {
-    return this.vehiclesService.create(dto);
+  async create(@Body() dto: CreateVehicleDto) {
+    return await this.vehiclesService.create(dto);
   }
 
   @Get()
@@ -38,8 +38,8 @@ export class VehiclesController {
     status: 200,
     description: 'Lista de veículos retornada com sucesso',
   })
-  findAll() {
-    return this.vehiclesService.findAll();
+  async findAll() {
+    return await this.vehiclesService.findAll();
   }
 
   @Get(':id')
@@ -47,8 +47,8 @@ export class VehiclesController {
   @ApiParam({ name: 'id', description: 'ID do veículo (UUID)' })
   @ApiResponse({ status: 200, description: 'Veículo encontrado' })
   @ApiResponse({ status: 404, description: 'Veículo não encontrado' })
-  findOne(@Param('id') id: string) {
-    return this.vehiclesService.findOne(id);
+  async findOne(@Param('id') id: string) {
+    return await this.vehiclesService.findOne(id);
   }
 
   @Patch(':id')
@@ -60,8 +60,8 @@ export class VehiclesController {
     status: 409,
     description: 'Placa, chassi ou RENAVAM já cadastrado',
   })
-  update(@Param('id') id: string, @Body() dto: UpdateVehicleDto) {
-    return this.vehiclesService.update(id, dto);
+  async update(@Param('id') id: string, @Body() dto: UpdateVehicleDto) {
+    return await this.vehiclesService.update(id, dto);
   }
 
   @Delete(':id')
@@ -70,7 +70,7 @@ export class VehiclesController {
   @ApiParam({ name: 'id', description: 'ID do veículo (UUID)' })
   @ApiResponse({ status: 204, description: 'Veículo removido com sucesso' })
   @ApiResponse({ status: 404, description: 'Veículo não encontrado' })
-  delete(@Param('id') id: string) {
-    return this.vehiclesService.delete(id);
+  async delete(@Param('id') id: string) {
+    return await this.vehiclesService.delete(id);
   }
 }

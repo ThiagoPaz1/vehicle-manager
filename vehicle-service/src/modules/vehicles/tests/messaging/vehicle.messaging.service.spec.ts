@@ -1,10 +1,10 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { Logger } from 'nestjs-pino';
-import { Vehicle } from '../../../../generated/prisma/client';
+import { Vehicle } from '../../../../../generated/prisma/client';
 import {
   VehicleEvent,
   VehicleMessagingService,
-} from './vehicle.messaging.service';
+} from '../../messaging/vehicle.messaging.service';
 
 const mockVehicle: Vehicle = {
   id: 'uuid-123',
