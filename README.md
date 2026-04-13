@@ -33,7 +33,7 @@ Sistema de gerenciamento de veículos com arquitetura de microsserviços. O **ve
 ┌─────────────┐        REST         ┌──────────────────────┐
 │    Client   │ ─────────────────▶  │   vehicle-service    │
 └─────────────┘                     │     (porta 3000)     │
-                                    │  NestJS + PostgreSQL  │
+                                    │  NestJS + PostgreSQL │
                                     └──────────┬───────────┘
                                                │
                                     publica eventos
@@ -45,7 +45,7 @@ Sistema de gerenciamento de veículos com arquitetura de microsserviços. O **ve
                                                ▼
                                     ┌──────────────────────┐
                                     │       RabbitMQ       │
-                                    │  fila: vehicle_events │
+                                    │  fila: vehicle_events│
                                     └──────────┬───────────┘
                                                │
                                     consome eventos
